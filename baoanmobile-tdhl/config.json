@@ -1,0 +1,37 @@
+{
+  "grid": {
+    "name": "",
+    "filter_column": 6,
+    "filter_value": ""
+  },
+  "kdocs": {
+    "file_id": "",
+    "sheet_id": 0,
+    "sheet_name": ""
+  },
+  "columns": {
+    "success": 0,
+    "person": 4,
+    "grid": 6,
+    "date": 9,
+    "micro": 10,
+    "community": 11
+  },
+  "email": {
+    "transport": "native",
+    "from": {"name": "", "email": ""},
+    "primary": [],
+    "cc": [],
+    "subject_prefix": "宝安退单回捞日报"
+  },
+  "output": {
+    "dir": "output",
+    "text_filename": "通报_{grid}_{date}.txt",
+    "image_filename": "通报长图_{grid}_{date}.png"
+  },
+  "auto_fill": {
+    "enabled": true,
+    "fill_column": 4,
+    "strategy": "community_then_micro"
+  }
+}

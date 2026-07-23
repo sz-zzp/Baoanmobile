@@ -1,0 +1,96 @@
+{
+  "_comment": "oa-mail-briefing v1.2.0 配置文件。借鉴 tdhl 的'零代码修改，配置集中'原则。所有邮箱/渠道/参数差异集中在此文件，切换只改这里不改代码。专门适配 WorkBuddy + Hermes 平台，IM 渠道锁定飞书 + 微信 Clawbot + Markdown。",
+  "version": "1.2.0",
+  "email_account": {
+    "transport": "himalaya",
+    "_transport_options": ["himalaya", "agent-mail-connector"],
+    "_platform_notes": "WorkBuddy: agent-mail connector 推荐 / himalaya 兜底; Hermes: himalaya 原生",
+    "_imap_host_guide": "中国移动OA邮箱按省份: imap.<province>.chinamobile.com（按你所在省份替换 <province>）。授权码从内部系统邮箱网页版生成（非登录密码，有效期90天）。注意：imap.139.com 是 139 免费邮箱的，OA邮箱不用这个",
+    "imap_host": "",
+    "imap_port": 993,
+    "smtp_host": "",
+    "smtp_port": 465,
+    "login": "",
+    "auth_code": "",
+    "display_name": ""
+  },
+  "scan": {
+    "folder": "INBOX",
+    "page_size": 50,
+    "max_pages": 3,
+    "time_range_hours": 12,
+    "morning_hours": 12,
+    "evening_hours": 6,
+    "kb_ingest_hours": 24
+  },
+  "filter": {
+    "business_keywords": [
+      "考核", "营销", "渠道", "产品", "酬金", "流程", "系统", "合规",
+      "商机", "欠费", "管理办法", "规范", "制度", "实名制", "反诈",
+      "稽核", "通报", "宽带", "网格", "异常", "扣罚", "评价", "评优",
+      "重点", "攻坚"
+    ],
+    "skip_keywords": [
+      "福利", "生日", "工会", "餐厅", "实物兑换", "端午节", "体检", "慰问", "团建"
+    ],
+    "single_point_skip_patterns": [
+      "模板", "模版", "提单", "报备", "审批表", "整改", "需求表"
+    ],
+    "_customization_note": "关键词列表默认面向电信/通信行业 OA 邮件场景。其他行业可在此基础上增减，例如金融可加'风控/授信/逾期'，制造业可加'产线/质检/物料'。"
+  },
+  "xlsx": {
+    "decrypt_enabled": true,
+    "max_password_attempts": 40,
+    "password_candidates": [
+      "<your-common-pwd-1>",
+      "<your-common-pwd-2>",
+      "<YYYYMMDD-format-pwd>"
+    ],
+    "_password_table_notes": "示例占位符。实际使用时从邮件正文提取密码填入：通用密码、业务缩写+年份、日期格式(YYYYMMDD)等。加盟厅考核类附件通常未加密。"
+  },
+  "output": {
+    "channel": "markdown",
+    "_channel_options": ["feishu", "clawbot", "markdown"],
+    "_platform_notes": "WorkBuddy: 用 connector / Hermes: 用 send_im_safe.py 或 webhook 适配器",
+    "feishu_chat_id": "",
+    "feishu_segment_limit_chars": 195,
+    "feishu_dm_limit_chars": 400,
+    "clawbot_webhook_url": "",
+    "clawbot_chat_id": "",
+    "clawbot_segment_limit_chars": 500,
+    "markdown_dir": "output",
+    "max_segments": 6,
+    "blocked_emoji": ["⚠️", "✅", "❌", "❓", "❗", "✨"],
+    "allowed_emoji": ["🟥", "🟧", "🟨", "🟩", "🟦", "🟪", "🔥", "📊", "📋", "📅", "⏰", "📌"],
+    "slang_blocklist": ["怪兽", "金刚", "杀手级", "硬刚", "吊打"]
+  },
+  "classification": {
+    "segments": 4,
+    "_segments_note": "默认 4 段（🟥今晚/🟧明天/🟨周末前/📊数据）。内容过多触发 5 或 6 段升级。",
+    "trigger_5_segments": "data_segment_over_195_chars OR mid_term_items_over_3",
+    "trigger_6_segments": "today_items_ge_4 AND seven_day_items_ge_5 AND month_end_items_ge_3 AND xlsx_parses_ge_5"
+  },
+  "kb_ingest": {
+    "enabled": false,
+    "_module_note": "可选扩展模块。默认关闭，不启用时 skill 主流程完全可用。启用时额外把邮件知识沉淀到 Obsidian vault。",
+    "vault_path": "",
+    "dedupe_file": "~/.workbuddy/kb_processed_ids.txt",
+    "raw_emails_dir": "raw/emails",
+    "index_file": "index.md",
+    "log_file": "log.md"
+  },
+  "schedule": {
+    "morning_brief": "0 8 * * *",
+    "evening_brief": "0 18 * * *",
+    "kb_ingest_noon": "5 12 * * 1-5",
+    "_schedule_note": "WorkBuddy 用 automation_update 工具创建；Hermes 用自身 cron trigger。KB 入库 schedule 仅 kb_ingest.enabled=true 时创建。"
+  },
+  "mode": {
+    "default": "manual",
+    "_mode_options": ["manual", "cron"],
+    "manual_askuserquestion_enabled": true,
+    "cron_askuserquestion_enabled": false,
+    "quickstart_enabled": true,
+    "_quickstart_note": "首次用户走 3 步快速启动：自检 + 3 个 AskUserQuestion + 试运行。完整 5 步向导见 SKILL.md Phase 1。"
+  }
+}

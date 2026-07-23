@@ -1,0 +1,63 @@
+# himalaya configuration template
+# Cross-platform (macOS/Linux/Windows)
+# Replace all <placeholder> with your actual values.
+
+# ===== 中国移动OA邮箱示例（推荐） =====
+# 按你所在省份替换 <province>：
+#   IMAP: imap.<province>.chinamobile.com:993
+#   SMTP: smtp.<province>.chinamobile.com:465
+# 授权码：登录 PC 端内部系统邮箱 → 点"授权码" → 开启 POP3/IMAP → 手机验证 → 生成（有效期 90 天）
+# 注意：授权码不是登录密码，是给第三方客户端的独立密码
+# 注意：imap.139.com 是 139 免费邮箱的，OA邮箱不用这个
+
+[accounts.oa]
+email = "<your-name>@<province>.chinamobile.com"
+display-name = "OA 邮件用户"
+default = true
+
+[accounts.oa.backend]
+type = "imap"
+host = "imap.<province>.chinamobile.com"
+port = 993
+encryption.type = "tls"  # 隐式 TLS，端口 993 必须用这个值
+login = "<your-name>@<province>.chinamobile.com"
+auth.type = "password"
+auth.raw = "<your-auth-code>"  # 从内部系统邮箱生成的授权码
+
+[accounts.oa.message.send.backend]
+type = "smtp"
+host = "smtp.<province>.chinamobile.com"
+port = 465
+encryption.type = "tls"
+login = "<your-name>@<province>.chinamobile.com"
+auth.type = "password"
+auth.raw = "<your-auth-code>"
+
+[accounts.oa.folder.aliases]
+inbox = "INBOX"
+sent = "已发送"      # IMAP UTF-7: &XfJT0ZAB-
+drafts = "草稿箱"    # IMAP UTF-7: &g0l6P3ux-
+trash = "已删除"     # IMAP UTF-7: &XfJSIJZk-
+junk = "垃圾邮件"    # IMAP UTF-7: &V4NXPpCuTvY-
+
+# ===== 通用模板（非中国移动邮箱用） =====
+# [accounts.oa]
+# email = "<your-email>@<your-domain>"
+# display-name = "<your-name>"
+# default = true
+#
+# [accounts.oa.backend]
+# type = "imap"
+# host = "<your-imap-host>"  # e.g. imap.gmail.com / outlook.office365.com
+# port = 993
+# encryption.type = "tls"
+# login = "<your-email>@<your-domain>"
+# auth.type = "password"
+# auth.raw = "<your-auth-code>"
+
+# Sample commands after setup:
+# himalaya account list                     # verify accounts
+# himalaya folder list                      # list folders
+# himalaya envelope list --page-size 50     # list latest 50 envelopes
+# himalaya message read <ID>                # read full message
+# himalaya attachment download <ID> -d /tmp  # download attachment
