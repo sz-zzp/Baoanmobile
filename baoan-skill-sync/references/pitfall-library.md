@@ -112,7 +112,7 @@ python ~/.skillhub/skills_store_cli.py publish <zip> --version 2.1.1 --changelog
 
 **现象**：config.json 里写 `imap.<province>.chinamobile.com` 的具体省份值（如某省代码），属于可识别信息。
 
-**根因**：中国移动 OA 邮箱按省份区分域名，写成具体省份会暴露使用者所在省份。
+**根因**：移动 OA 邮箱按省份区分域名，写成具体省份会暴露使用者所在省份。
 
 **解法**：改为通用占位符：
 ```

@@ -5,7 +5,7 @@
     "transport": "himalaya",
     "_transport_options": ["himalaya", "agent-mail-connector"],
     "_platform_notes": "WorkBuddy: agent-mail connector 推荐 / himalaya 兜底; Hermes: himalaya 原生",
-    "_imap_host_guide": "中国移动OA邮箱按省份: imap.<province>.chinamobile.com（按你所在省份替换 <province>）。授权码从内部系统邮箱网页版生成（非登录密码，有效期90天）。注意：imap.139.com 是 139 免费邮箱的，OA邮箱不用这个",
+    "_imap_host_guide": "OA邮箱按省份: imap.<province>.chinamobile.com（按你所在省份替换 <province>）。授权码从内部系统邮箱网页版生成（非登录密码，有效期90天）。注意：imap.139.com 是 139 免费邮箱的，OA邮箱不用这个",
     "imap_host": "",
     "imap_port": 993,
     "smtp_host": "",

@@ -118,7 +118,7 @@ Agent 先尝试读取已配置的 himalaya 账号列表（`himalaya account list
 2. 用 WorkBuddy agent-mail connector（原生集成，免配置）
 3. 其他（自定义）
 
-**中国移动OA邮箱 IMAP 配置**（实测验证 ✅）：
+**OA邮箱 IMAP 配置**（实测验证 ✅）：
 - IMAP host: `imap.<province>.chinamobile.com`（按你所在省份替换 `<province>`，如 gd / bj / sh）
 - SMTP host: `smtp.<province>.chinamobile.com`
 - 端口 993/465 + `encryption.type = "tls"`（隐式 TLS，不是 start-tls）

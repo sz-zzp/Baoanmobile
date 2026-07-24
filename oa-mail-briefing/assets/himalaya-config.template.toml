@@ -2,7 +2,7 @@
 # Cross-platform (macOS/Linux/Windows)
 # Replace all <placeholder> with your actual values.
 
-# ===== 中国移动OA邮箱示例（推荐） =====
+# ===== OA邮箱示例（推荐） =====
 # 按你所在省份替换 <province>：
 #   IMAP: imap.<province>.chinamobile.com:993
 #   SMTP: smtp.<province>.chinamobile.com:465
@@ -40,7 +40,7 @@ drafts = "草稿箱"    # IMAP UTF-7: &g0l6P3ux-
 trash = "已删除"     # IMAP UTF-7: &XfJSIJZk-
 junk = "垃圾邮件"    # IMAP UTF-7: &V4NXPpCuTvY-
 
-# ===== 通用模板（非中国移动邮箱用） =====
+# ===== 通用模板（非 OA 邮箱用） =====
 # [accounts.oa]
 # email = "<your-email>@<your-domain>"
 # display-name = "<your-name>"
