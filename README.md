@@ -1,6 +1,6 @@
 # Baoanmobile
 
-深圳宝安一线业务技能集 —— 面向电信/通信行业 OA 办公场景的 WorkBuddy / Hermes 智能体技能。
+宝安业务技能集 —— 面向通信行业办公场景的 WorkBuddy / Hermes 智能体技能。
 
 ## Skills 一览
 
